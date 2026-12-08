@@ -142,7 +142,7 @@ def factorDifferenceSet (n : ℕ) : Set ℕ :=
   {d | ∃ a b : ℕ, n = a * b ∧ (d : ℤ) = |(a : ℤ) - b|}
 
 /-- Erdős Problem 885 has a negative answer: it is not true that for every $k \geq 1$ there are
-$k$ positive integers $N_1, \ldots, N_k$ whose factor difference sets have at least $k$ common
+$k$ distinct positive integers $N_1, \ldots, N_k$ whose factor difference sets have at least $k$ common
 elements.
 
 The conclusion is the negation of formal-conjectures `Erdos885.erdos_885`, whose statement is copied verbatim; the hypothesis is

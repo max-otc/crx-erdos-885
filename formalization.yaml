@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 885 (negative answer) from L. Alpöge's uniform Bombieri-Lang statement"
+  description: "A Lean 4 proof that the statement released by L. Alpöge on 7 December 2026 (UniformBombieriLang.Statement, a uniform form of the Bombieri-Lang conjecture announced without proof; only its Count part is used: a uniform bound for the points with coordinates in a field of bounded degree on a variety all of whose subvarieties are of general type) implies a negative answer to Erdős Problem 885 in its formal-conjectures form: with D(N) = {|a - b| : N = ab}, it is not true that for every k ≥ 1 there are k positive integers N whose sets D(N) have at least k common elements. If d ∈ D(N) then d² + 4N is a square, so four common elements d_j give rational points with x = N on the curve {y_j² = d_j² + 4x}; the Lean proof checks the general-type condition for this curve and applies the uniform bound, as in Alon, Angel, Benjamini and Lubetzky (2012). The result is conditional on the released statement."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D45"
+    - "11G30"
+sources:
+  - title: "Lean statements of announced results (statements_only release), file UniformBombieriLang.lean"
+    authors:
+      - "Levent Alpöge"
+    type: "Lean statement file"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "UniformBombieriLang.lean, SHA-256 67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4, released 7 December 2026"
+    relationship: "other"
+    note: "The hypothesis of every compared theorem; copied byte for byte into Challenge.lean (module header added, the unproved closing declaration `statement` omitted). Only its `Count` part is used. The proofs of the announced results have not been released."
+  - title: "Sums and products along sparse graphs"
+    authors:
+      - "N. Alon"
+      - "O. Angel"
+      - "I. Benjamini"
+      - "E. Lubetzky"
+    type: "article"
+    id: "Israel J. Math. 188 (2012), 353-384; arXiv:0905.0135"
+    relationship: "adapts"
+    note: "Under the Bombieri-Lang conjecture, via Caporaso-Harris-Mazur, a uniform bound for integers whose translates by four fixed distinct shifts are all squares; the proof here applies this argument to factor difference sets."
+  - title: "Uniformity of rational points"
+    authors:
+      - "L. Caporaso"
+      - "J. Harris"
+      - "B. Mazur"
+    type: "article"
+    id: "J. Amer. Math. Soc. 10 (1997), 1-35"
+    relationship: "background"
+    note: "Under the Bombieri-Lang conjecture, the number of rational points on a curve of genus g at least 2 is bounded in terms of g and the field alone."
+  - title: "Erdős Problem 885"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/885"
+    relationship: "background"
+    note: "Source of the problem. A question of Erdős and Rosenfeld, Acta Arith. 79 (1997)."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/885.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos885.erdos_885`, with the definition `Erdos885.factorDifferenceSet`. The conclusions of the compared theorems are copied verbatim from these statements."
+status:
+  scope: "The negation of formal-conjectures erdos_885, conditional on UniformBombieriLang.Statement. The released statement files in Alpoge/ end with `theorem statement : Statement := sorry` (their proofs are not released); the compared theorems do not use them, and no other sorry occurs."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos885.not_erdos_885_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "None in the conclusion: it is the negation of the formal-conjectures statement, which is copied verbatim. The hypothesis is L. Alpöge's uniform Bombieri-Lang statement."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

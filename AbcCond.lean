@@ -1,3 +1,5 @@
-import AbcCond.Erdos885
-import AbcCond.FourSquaresUBL
-import AbcCond.Erdos885UBL
+module
+
+public import AbcCond.Erdos885
+public import AbcCond.FourSquaresUBL
+public import AbcCond.Erdos885UBL

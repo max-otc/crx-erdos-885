@@ -1,5 +1,9 @@
-import AbcCond.Erdos885
-import AbcCond.FourSquaresUBL
+module
+
+public import AbcCond.Erdos885
+public import AbcCond.FourSquaresUBL
+
+@[expose] public section
 
 /-!
 # Erdős Problem 885 from the uniform Bombieri–Lang statement

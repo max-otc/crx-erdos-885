@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos885.not_erdos_885_of_statement"
+    "Erdos885.not_erdos_885_of_uniformSquares4"
   ],
   "permitted_axioms": [
     "propext",

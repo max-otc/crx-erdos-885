@@ -5,15 +5,10 @@ public import AbcCond
 /-!
 # Proofs of the theorems of `Challenge.lean`
 
-Each theorem is proved from the development in `AbcCond`; `UniformBombieriLang.Statement` comes from `Alpoge`, the
-released file with the module header.
+Each theorem is proved from the development in `AbcCond`.
 -/
 
 @[expose] public section
-
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
 
 open Nat Set Finset
 
@@ -30,14 +25,15 @@ def factorDifferenceSet (n : ℕ) : Set ℕ :=
 $k$ distinct positive integers $N_1, \ldots, N_k$ whose factor difference sets have at least $k$ common
 elements.
 
-The conclusion is the negation of formal-conjectures `Erdos885.erdos_885`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_885_of_statement (h : UniformBombieriLang.Statement) :
+The conclusion is the negation of formal-conjectures `Erdos885.erdos_885`, whose statement is copied verbatim; the hypothesis is described in the module documentation. -/
+theorem not_erdos_885_of_uniformSquares4
+    (hu : ∃ B : ℕ, ∀ d : Fin 4 → ℕ, Function.Injective d →
+      ∀ X : Finset ℚ, (∀ x ∈ X, ∀ j, IsSquare ((d j : ℚ) ^ 2 + 4 * x)) → X.card ≤ B) :
     ¬ ∀ k ≥ 1,
     ∃ Ns : Finset ℕ,
       (∀ n ∈ Ns, 1 ≤ n) ∧
       Ns.card = k ∧
       (⋂ n ∈ Ns, factorDifferenceSet n).ncard ≥ k :=
-  AbcCond.Erdos885UBL.erdos_885_of_uniformBombieriLang h
+  AbcCond.Erdos885.not_erdos_885_of_uniform hu
 
 end Erdos885
